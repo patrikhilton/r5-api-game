@@ -5,6 +5,7 @@ const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 function NameGame() {
   const [result, setResult] = useState(null);
+  const [revealed, setRevealed] = useState(false);
 
   // NEW: the function that gets data from the API
   const fetchData = async (name) => {
@@ -18,6 +19,7 @@ function NameGame() {
   };
 
     const generateName = () => {
+      setRevealed(false); 
     const randomIndex = Math.floor(Math.random() * names.length);
     const randomName = names[randomIndex];
     fetchData(randomName);
@@ -36,9 +38,12 @@ function NameGame() {
            {result && result.country && result.country.length > 0 && (
         <div>
           <p>Name: {result.name}</p>
-          <p>
-  Most likely country: {countryNames.of(result.country[0].country_id)} ({Math.round(result.country[0].probability * 100)}%)
-</p>
+          <button onClick={() => setRevealed(true)}>Show answer</button>
+          {revealed && (
+  <p>
+    Most likely country: {countryNames.of(result.country[0].country_id)} ({Math.round(result.country[0].probability * 100)}%)
+  </p>
+)}
         </div>
       )}
 
