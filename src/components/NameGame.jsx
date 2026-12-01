@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 
 const names = ["patrik", "maria", "sven", "giovanni", "yuki", "olga", "carlos", "fatima"];
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 function NameGame() {
   const [result, setResult] = useState(null);
@@ -35,7 +36,9 @@ function NameGame() {
            {result && result.country && result.country.length > 0 && (
         <div>
           <p>Name: {result.name}</p>
-          <p>Most likely country: {result.country[0].country_id}</p>
+          <p>
+  Most likely country: {countryNames.of(result.country[0].country_id)} ({Math.round(result.country[0].probability * 100)}%)
+</p>
         </div>
       )}
 
