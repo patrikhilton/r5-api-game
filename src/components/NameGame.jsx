@@ -8,16 +8,17 @@ function NameGame() {
   const [result, setResult] = useState(null);
   const [revealed, setRevealed] = useState(false);
   const [options, setOptions] = useState([]);
+  const [guess, setGuess] = useState(null);
 
   const makeOptions = (correct) => {
-  const wrong = countryCodes
-    .filter((code) => code !== correct)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 2);
-  return [correct, ...wrong].sort(() => Math.random() - 0.5);
-};
-  
-  
+    const wrong = countryCodes
+      .filter((code) => code !== correct)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 2);
+    return [correct, ...wrong].sort(() => Math.random() - 0.5);
+  };
+
+
   // NEW: the function that gets data from the API
   const fetchData = async (name) => {
     try {
@@ -25,8 +26,8 @@ function NameGame() {
       const data = await response.json();
       setResult(data);
       if (data.country && data.country.length > 0) {
-  setOptions(makeOptions(data.country[0].country_id));
-}
+        setOptions(makeOptions(data.country[0].country_id));
+      }
     } catch (error) {
       console.log("Error fetching data", error);
     }
@@ -34,9 +35,14 @@ function NameGame() {
 
   const generateName = () => {
     setRevealed(false);
+    setGuess(null);
     const randomIndex = Math.floor(Math.random() * names.length);
     const randomName = names[randomIndex];
     fetchData(randomName);
+  };
+  const handleGuess = (code) => {
+    setGuess(code);
+    setRevealed(true);
   };
 
   // NEW: run fetchData once, when the page loads
@@ -55,11 +61,14 @@ function NameGame() {
 
           <div>
             {options.map((code, index) => (
-              <button key={index}>{countryNames.of(code)}</button>
+              <button key={index} onClick={() => handleGuess(code)}>{countryNames.of(code)}</button>
             ))}
           </div>
 
           <button onClick={() => setRevealed(true)}>Show answer</button>
+          {guess && (
+            <p>{guess === result.country[0].country_id ? "✅ Correct!" : "❌ Wrong!"}</p>
+          )}
           {revealed && (
             <p>
               Most likely country: {countryNames.of(result.country[0].country_id)} ({Math.round(result.country[0].probability * 100)}%)
