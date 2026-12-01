@@ -1,19 +1,32 @@
 import { useState, useEffect } from "react";
 
 const names = ["patrik", "maria", "sven", "giovanni", "yuki", "olga", "carlos", "fatima"];
+const countryCodes = ["SE", "IT", "BR", "JP", "RU", "ES", "NG", "US", "DE", "FR", "IN", "TR", "MX", "CN", "GB"];
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 function NameGame() {
   const [result, setResult] = useState(null);
   const [revealed, setRevealed] = useState(false);
-  const [options, setOptions] = useState(["SE", "IT", "BR"]);
+  const [options, setOptions] = useState([]);
 
+  const makeOptions = (correct) => {
+  const wrong = countryCodes
+    .filter((code) => code !== correct)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 2);
+  return [correct, ...wrong].sort(() => Math.random() - 0.5);
+};
+  
+  
   // NEW: the function that gets data from the API
   const fetchData = async (name) => {
     try {
       const response = await fetch(`https://api.nationalize.io?name=${name}`);
       const data = await response.json();
       setResult(data);
+      if (data.country && data.country.length > 0) {
+  setOptions(makeOptions(data.country[0].country_id));
+}
     } catch (error) {
       console.log("Error fetching data", error);
     }
