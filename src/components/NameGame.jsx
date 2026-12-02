@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 const names = ["patrik", "maria", "sven", "giovanni", "yuki", "olga", "carlos", "fatima"];
 const countryCodes = ["SE", "IT", "BR", "JP", "RU", "ES", "NG", "US", "DE", "FR", "IN", "TR", "MX", "CN", "GB"];
+const TEST_MODE = true; // true = fake data, false = real API
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 function NameGame() {
@@ -21,6 +22,15 @@ function NameGame() {
 
   // NEW: the function that gets data from the API
   const fetchData = async (name) => {
+     if (TEST_MODE) {
+    const fakeData = {
+      name: name,
+      country: [{ country_id: "SE", probability: 0.32 }],
+    };
+    setResult(fakeData);
+    setOptions(makeOptions(fakeData.country[0].country_id));
+    return;
+  }
     try {
       const response = await fetch(`https://api.nationalize.io?name=${name}`);
       const data = await response.json();
