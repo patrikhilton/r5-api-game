@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./NameGame.css";
 
 const names = ["patrik", "maria", "sven", "giovanni", "yuki", "olga", "carlos", "fatima"];
 const countryCodes = ["SE", "IT", "BR", "JP", "RU", "ES", "NG", "US", "DE", "FR", "IN", "TR", "MX", "CN", "GB"];
@@ -66,16 +67,16 @@ function NameGame() {
   //  }, []);
 
   return (
-    <div>
+    <div className="name-game">
       <h1>Guess the Country</h1>
-      <p>Score: {score}</p>
-      <button onClick={generateName}>New name</button>
+      <p className="score">Score: {score}</p>
+      <button className="new-btn" onClick={generateName}>New name</button>
 
       {result && result.country && result.country.length > 0 && (
         <div>
-          <p>Name: {result.name}</p>
+          <p className="name">Name: {result.name}</p>
 
-          <div>
+          <div className="options">
             {options.map((code, index) => (
               <button key={index} onClick={() => handleGuess(code)}>{countryNames.of(code)}</button>
             ))}
@@ -83,7 +84,7 @@ function NameGame() {
 
           <button onClick={() => setRevealed(true)}>Show answer</button>
           {guess && (
-            <p>{guess === result.country[0].country_id ? "✅ Correct!" : "❌ Wrong!"}</p>
+            <p className="result">{guess === result.country[0].country_id ? "✅ Correct!" : "❌ Wrong!"}</p>
           )}
           {revealed && (
             <p>
