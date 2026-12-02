@@ -10,6 +10,7 @@ function NameGame() {
   const [revealed, setRevealed] = useState(false);
   const [options, setOptions] = useState([]);
   const [guess, setGuess] = useState(null);
+  const [score, setScore] = useState(0);
 
   const makeOptions = (correct) => {
     const wrong = countryCodes
@@ -51,9 +52,13 @@ function NameGame() {
     fetchData(randomName);
   };
   const handleGuess = (code) => {
-    setGuess(code);
-    setRevealed(true);
-  };
+  if (guess || revealed) return;
+  setGuess(code);
+  setRevealed(true);
+  if (code === result.country[0].country_id) {
+    setScore((s) => s + 1);
+  }
+};
 
   // NEW: run fetchData once, when the page loads
   // useEffect(() => {
@@ -63,6 +68,7 @@ function NameGame() {
   return (
     <div>
       <h1>Guess the Country</h1>
+      <p>Score: {score}</p>
       <button onClick={generateName}>New name</button>
 
       {result && result.country && result.country.length > 0 && (
