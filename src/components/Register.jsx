@@ -4,6 +4,13 @@ function Register() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
+  const handleRegister = () => {
+  localStorage.setItem("username", username);
+  localStorage.setItem("password", password);
+  setUsername("");
+  setPassword("");
+};
+
   return (
     <div>
       <h2>Register</h2>
@@ -19,7 +26,7 @@ function Register() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button>Register</button>
+      <button onClick={handleRegister}>Register</button>
     </div>
   );
 }
