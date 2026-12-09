@@ -6,16 +6,25 @@ function Register() {
   const [message, setMessage] = useState("");
 
   const handleRegister = () => {
-     if (username === "" || password === "") {    
-    setMessage("Please fill in both username and password.");
-    return;
-  }        
-  localStorage.setItem("username", username);
-  localStorage.setItem("password", password);
-  setUsername("");
-  setPassword("");
-setMessage("Registered! You can now log in.");   
-};
+    if (username === "" || password === "") {
+      setMessage("Please fill in both username and password.");
+      return;
+    }
+    if (password.length < 8) {
+      setMessage("Password must be at least 8 characters.");
+      return;
+    }
+    if (!/[!@#$%^&*?]/.test(password)) {
+      setMessage("Password must contain a symbol, like ! or ?");
+      return;
+    }
+
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+    setUsername("");
+    setPassword("");
+    setMessage("Registered! You can now log in.");
+  };
 
   return (
     <div>
