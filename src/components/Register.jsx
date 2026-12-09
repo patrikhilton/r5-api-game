@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Register({ onRegistered }) {
+function Register({ onRegistered, onGoToLogin }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -43,6 +43,9 @@ function Register({ onRegistered }) {
       />
       <button onClick={handleRegister}>Register</button>
       {message && <p>{message}</p>}
+      <p>
+  Already have an account? <button onClick={onGoToLogin}>Log in</button>
+</p>
     </div>
   );
 }

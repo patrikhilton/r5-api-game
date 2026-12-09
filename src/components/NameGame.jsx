@@ -6,7 +6,7 @@ const countryCodes = ["SE", "IT", "BR", "JP", "RU", "ES", "NG", "US", "DE", "FR"
 const TEST_MODE = false; // true = fake data, false = real API
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
-function NameGame() {
+function NameGame({ onLogout }) {
   const [result, setResult] = useState(null);
   const [revealed, setRevealed] = useState(false);
   const [options, setOptions] = useState([]);
@@ -70,6 +70,7 @@ function NameGame() {
   return (
     <div className="name-game">
       <h1>Guess the Country</h1>
+      <button onClick={onLogout}>Log out</button>
       <p className="score">Score: {score}</p>
       <button className="new-btn" onClick={generateName}>New name</button>
 

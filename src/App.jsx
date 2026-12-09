@@ -8,9 +8,19 @@ function App() {
 
   return (
     <>
-      {page === "register" && <Register onRegistered={() => setPage("login")} />}
-      {page === "login" && <Login onLogin={() => setPage("game")} />}
-      {page === "game" && <NameGame />}
+      {page === "register" && (
+  <Register
+    onRegistered={() => setPage("login")}
+    onGoToLogin={() => setPage("login")}
+  />
+)}
+{page === "login" && (
+  <Login
+    onLogin={() => setPage("game")}
+    onGoToRegister={() => setPage("register")}
+  />
+)}
+{page === "game" && <NameGame onLogout={() => setPage("login")} />}
     </>
   );
 }
