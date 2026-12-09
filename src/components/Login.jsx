@@ -1,33 +1,40 @@
 import { useState } from "react";
 
 function Login() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [message, setMessage] = useState("");
 
-  const handleLogin = () => {
-    setMessage("Login clicked");   
-  };
+    const handleLogin = () => {
+        const savedUsername = localStorage.getItem("username");
+        const savedPassword = localStorage.getItem("password");
 
-  return (
-    <div>
-      <h2>Log in</h2>
-      <input
-        type="text"
-        placeholder="Username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <button onClick={handleLogin}>Log in</button>
-      {message && <p>{message}</p>}
-    </div>
-  );
+        if (username === savedUsername && password === savedPassword) {
+            setMessage("Login successful!");
+        } else {
+            setMessage("Wrong username or password.");
+        }
+    };
+
+    return (
+        <div>
+            <h2>Log in</h2>
+            <input
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+            />
+            <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+            />
+            <button onClick={handleLogin}>Log in</button>
+            {message && <p>{message}</p>}
+        </div>
+    );
 }
 
 export default Login;
