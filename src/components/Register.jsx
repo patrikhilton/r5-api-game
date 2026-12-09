@@ -3,12 +3,18 @@ import { useState } from "react";
 function Register() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleRegister = () => {
+     if (username === "" || password === "") {    
+    setMessage("Please fill in both username and password.");
+    return;
+  }        
   localStorage.setItem("username", username);
   localStorage.setItem("password", password);
   setUsername("");
   setPassword("");
+setMessage("Registered! You can now log in.");   
 };
 
   return (
@@ -27,6 +33,7 @@ function Register() {
         onChange={(e) => setPassword(e.target.value)}
       />
       <button onClick={handleRegister}>Register</button>
+      {message && <p>{message}</p>}
     </div>
   );
 }
