@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./Auth.css";
 
 function Register({ onRegistered, onGoToLogin }) {
   const [username, setUsername] = useState("");
@@ -27,7 +28,7 @@ function Register({ onRegistered, onGoToLogin }) {
   };
 
   return (
-    <div>
+    <div className="auth-card">
       <h2>Register</h2>
       <input
         type="text"
@@ -41,11 +42,11 @@ function Register({ onRegistered, onGoToLogin }) {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button onClick={handleRegister}>Register</button>
-      {message && <p>{message}</p>}
-      <p>
-  Already have an account? <button onClick={onGoToLogin}>Log in</button>
-</p>
+      <button className="main-btn" onClick={handleRegister}>Register</button>
+      {message && <p className="auth-message">{message}</p>}
+      <p className="switch">
+        Already have an account? <button onClick={onGoToLogin}>Log in</button>
+      </p>
     </div>
   );
 }
