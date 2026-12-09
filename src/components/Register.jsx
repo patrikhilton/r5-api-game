@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Register() {
+function Register({ onRegistered }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -23,7 +23,7 @@ function Register() {
     localStorage.setItem("password", password);
     setUsername("");
     setPassword("");
-    setMessage("Registered! You can now log in.");
+    onRegistered();
   };
 
   return (

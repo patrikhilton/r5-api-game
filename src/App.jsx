@@ -8,8 +8,8 @@ function App() {
 
   return (
     <>
-      {page === "register" && <Register />}
-      {page === "login" && <Login />}
+      {page === "register" && <Register onRegistered={() => setPage("login")} />}
+      {page === "login" && <Login onLogin={() => setPage("game")} />}
       {page === "game" && <NameGame />}
     </>
   );
