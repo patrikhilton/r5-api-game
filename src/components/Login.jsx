@@ -11,7 +11,7 @@ function Login({ onLogin, onGoToRegister }) {
         const savedPassword = localStorage.getItem("password");
 
         if (username === savedUsername && password === savedPassword) {
-            setMessage("Login successful!");
+            onLogin();
         } else {
             setMessage("Wrong username or password.");
         }
